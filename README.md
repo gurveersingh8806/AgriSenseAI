@@ -1,17 +1,34 @@
-# AgriSense AI dashboard
+# AgriSense AI — Smart Irrigation Planning
 
-A frontend-only smart irrigation dashboard for a college mini-project. Weather and geocoding use Open-Meteo. Soil texture is requested from PixelGust's public endpoint, which serves ISRIC SoilGrids data for the selected coordinates. Crop name is entered manually. Soil-moisture and sensor readings are simulated demo data; no hardware is connected and no machine-learning model is used.
+AgriSense AI is a weather-aware irrigation planning web app. Enter a location and crop to explore local weather, mapped soil texture, soil-moisture trends, and a crop-aware watering recommendation.
 
-Typing a supported crop changes the demo moisture band and trigger used by the chart, recommendation and risk display. The profiles are illustrative UI rules, not validated agronomic advice. Unknown crop names use a general demo threshold.
+## Features
 
-Soil texture is a mapped estimate derived from clay, sand and silt percentages. The map has 250 m resolution and is not a field soil test. PixelGust's public no-key tier has a 20-call daily limit per network address; if it is unavailable or rate-limited, the dashboard reports that instead of guessing. The dashboard displays ISRIC as the soil data provider and notes when the API uses a nearby mapped point.
+- **Location-based weather:** Search for a place and view current conditions and forecast data from Open-Meteo.
+- **Soil information:** View an estimated soil texture based on mapped clay, sand, and silt data for the selected location.
+- **Crop-aware planning:** Enter a crop to apply its illustrative demo moisture range and irrigation trigger.
+- **Rain-aware recommendations:** Recommendations respond to soil-moisture readings and forecast rainfall.
+- **Interactive monitoring:** Explore actual-versus-projected moisture charts, sensor status, and example fault alerts.
+
+## How it works
+
+1. Search for a location. Open-Meteo provides geocoding and weather data.
+2. AgriSense requests mapped soil data for the selected coordinates.
+3. Enter a crop name to select its demo moisture profile.
+4. The dashboard combines the forecast, crop profile, and simulated moisture reading to display an irrigation recommendation.
+
+## Data and demo limitations
+
+- Soil-moisture and sensor readings are **simulated demo data**. No physical sensors or irrigation hardware are connected.
+- Crop moisture profiles and recommendations are **illustrative interface rules**, not validated agronomic advice. Unknown crops use a general demo threshold.
+- Soil texture is an estimate from mapped clay, sand, and silt percentages at approximately 250 m resolution. It is not a field soil test. The API may return a nearby mapped point.
+- Weather and geocoding are provided by [Open-Meteo](https://open-meteo.com/).
+- Soil data comes from [ISRIC SoilGrids](https://soilgrids.org/) through PixelGust’s public endpoint. Its no-key tier is limited to 20 calls per day per network address. If the service is unavailable or rate-limited, the dashboard reports that instead of guessing.
 
 ## Run locally
 
-1. Install Node.js (LTS) if it is not already installed.
-2. Open a terminal in this folder.
-3. Run `npm install` once.
-4. Run `npm run dev`.
-5. Open the local address printed in the terminal (usually `http://localhost:5173`).
+You’ll need Node.js (LTS).
 
-To make a production build, run `npm run build`.
+```bash
+npm install
+npm run dev
